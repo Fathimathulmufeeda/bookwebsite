@@ -4,71 +4,55 @@
 <!-- HERO -->
 <!-- ========================================================= -->
 
-<section id="home" class="grid min-h-[560px] grid-cols-1 items-center bg-[#f2ecdf] lg:grid-cols-2">
-  <!-- LEFT SIDE -->
-  <div class="px-8 py-16 sm:px-12 lg:px-20">
+<section id="home" class="relative h-[calc(100vh-200px)] min-h-[420px] max-h-[620px] overflow-hidden bg-[#f2ecdf]">
+  <!-- Background photo -->
+  <img src="/images/hero.png" alt="" class="absolute inset-0 h-full w-full object-cover object-right" />
 
-    <p class="mb-5 text-xs font-semibold uppercase tracking-[0.25em] text-[#92764f]">
-      DISCOVER. READ. GROW.
-    </p>
+  <!-- Mobile overlay -->
+  <div class="absolute inset-0 bg-[#f2ecdf]/80 lg:hidden"></div>
 
-    <h1 class="max-w-xl font-serif text-5xl font-medium leading-[1.02] text-[#213027] sm:text-6xl lg:text-7xl">
-      Books for every
-      <br />
-      mind & moment.
-    </h1>
-
-    <p class="mt-6 max-w-lg text-base leading-7 text-[#687169]">
-      Discover stories worth keeping, ideas worth exploring,
-      and books you'll want to read again.
-    </p>
-
-    <div class="mt-8 flex flex-wrap gap-3">
-
-      <a routerLink="/books"
-        class="inline-flex h-12 items-center bg-[#1b392a] px-7 text-xs font-bold uppercase tracking-wide text-white transition hover:bg-[#28503b]">
-        Shop Books →
-      </a>
-
-      <a href="javascript:void(0)" (click)="scrollToSection($event, 'categories')"
-        class="inline-flex h-12 items-center border border-[#94836d] px-7 text-xs font-bold uppercase tracking-wide text-[#2d392f] transition hover:bg-[#e7dece]">
-        Explore Categories
-      </a>
-
-    </div>
-
+  <!-- Desktop overlay: cream fade from left to right -->
+  <div
+    class="absolute inset-0 hidden bg-gradient-to-r from-[#f2ecdf] from-25% via-[#f2ecdf]/70 via-45% to-transparent to-70% lg:block">
   </div>
 
-  <!-- RIGHT SIDE -->
-  @if (products$ | async; as products) {
+  <!-- Content -->
+  <div class="relative z-10 flex h-full items-center px-8 sm:px-12 lg:px-20">
+    <div>
 
-  @if (products.length > 0) {
+      <p class="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-[#92764f]">
+        DISCOVER. READ. GROW.
+      </p>
 
-  <div class="relative flex min-h-[420px] items-center justify-center overflow-hidden">
+      <h1 class="max-w-xl font-serif text-5xl font-medium leading-[1.02] text-[#213027] lg:text-6xl">
+        Books for every
+        <br />
+        mind & moment.
+      </h1>
 
-    <!-- Background circle -->
-    <div class="absolute h-[300px] w-[300px] rounded-full bg-[#d6c29f] opacity-60 sm:h-[380px] sm:w-[380px]"></div>
+      <p class="mt-5 max-w-lg text-base leading-7 text-[#4f5a51]">
+        Discover stories worth keeping, ideas worth exploring,
+        and books you'll want to read again.
+      </p>
 
-    <!-- Book -->
-    <img [src]="products[0].images[0]" [alt]="products[0].title"
-      class="relative z-10 h-[330px] w-[230px] rotate-3 object-contain drop-shadow-[20px_25px_20px_rgba(0,0,0,0.22)] sm:h-[390px] sm:w-[280px]" />
+      <div class="mt-7 flex flex-wrap gap-3">
 
-    <!-- Badge -->
-    <div
-      class="absolute bottom-[12%] right-[10%] z-20 flex h-24 w-24 items-center justify-center rounded-full bg-[#274936] text-center font-serif text-sm leading-5 text-white shadow-xl">
-      New
-      <br />
-      Arrival
+        <a routerLink="/books"
+          class="inline-flex h-12 items-center bg-[#1b392a] px-7 text-xs font-bold uppercase tracking-wide text-white transition hover:bg-[#28503b]">
+          Shop Books →
+        </a>
+
+        <a href="javascript:void(0)" (click)="scrollToSection($event, 'categories')"
+          class="inline-flex h-12 items-center border border-[#94836d] bg-white/30 px-7 text-xs font-bold uppercase tracking-wide text-[#2d392f] transition hover:bg-[#e7dece]">
+          Explore Categories
+        </a>
+
+      </div>
+
     </div>
-
   </div>
-
-  }
-
-  }
 
 </section>
-
 
 <!-- ========================================================= -->
 <!-- FEATURES -->

@@ -10,7 +10,6 @@ import { PaginationComponent, paginate } from '../../../shared/components/pagina
 import {ImageCropperComponent,CropRatio,fileToDataUrl,validateImageFile} from '../../../shared/components/image-cropper/image-cropper';
 import { ActivatedRoute, Router } from '@angular/router';
 
-
 type ProductWithOriginals = Product & { originalImages?: string[] };
 
 @Component({
@@ -34,7 +33,6 @@ export class AdminProductsComponent implements OnInit {
 
   products: Product[] = [];
 
-  
   page = 1;
   pageSize = 10;
 
@@ -574,6 +572,7 @@ export class AdminProductsComponent implements OnInit {
       originalImages: (value.images ?? []).map((_, i) => this.originals[i] ?? ''),
       createdAt: this.editingProduct?.createdAt ?? new Date().toISOString()
     };
+    
 
     if (this.editingProduct) {
 
