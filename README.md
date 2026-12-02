@@ -73,9 +73,9 @@ Open **http://localhost:4200**.
 ### Demo accounts
 
 | Role | Email | Password |
+|---|---|---|
 | Customer | `fathi@gmail.com` | `Fathi@12` |
 | Admin | `admin@gmail.com` | `admin@123` |
-
 > These are demo accounts for local use only. Log in as the admin on the same login page and you will be redirected to `/admin`.
 
 ### EmailJS setup (optional)
